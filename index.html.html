@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ritika ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="overlay"></div>
+
+<div class="hearts">
+    <span class="heart h1">❤️</span>
+    <span class="heart h2">❤️</span>
+    <span class="heart h3">❤️</span>
+    <span class="heart h4">❤️</span>
+</div>
+
+<div class="content">
+
+    <h1>For Ritika ❤️</h1>
+
+    <div id="message"></div>
+
+    <button onclick="playMessage()">Replay ✨</button>
+
+</div>
+
+<script>
+
+const text = `You Make My Life
+
+You Are My Happiness
+
+I Love You Ritika ❤️`;
+
+function playMessage(){
+
+    const msg = document.getElementById("message");
+
+    msg.innerHTML = "";
+
+    [...text].forEach((char,index)=>{
+
+        if(char === "\n"){
+            msg.appendChild(document.createElement("br"));
+            return;
+        }
+
+        const span = document.createElement("span");
+
+        span.className = "letter";
+
+        if(char === " "){
+            span.innerHTML = "&nbsp;";
+        }else{
+            span.textContent = char;
+        }
+
+        span.style.animationDelay =
+            (index * 0.05) + "s";
+
+        msg.appendChild(span);
+
+    });
+
+}
+
+playMessage();
+
+</script>
+
+</body>
+</html>
